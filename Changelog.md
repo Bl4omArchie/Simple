@@ -1,5 +1,11 @@
 # Changelog
 
+**25/11/25** :
+- Remove test package
+- Rework of GetEnv() into orm file
+- Add test for GetEnv() with postres
+- Update example in README
+
 **11/11/2025** :
 - Improved ORM queries with : GetRowBy(), GetRows(), UpdateRowBy(), DeleteRowBy() and CountRows()
 - Improved comments

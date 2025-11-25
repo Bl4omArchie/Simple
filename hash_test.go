@@ -1,4 +1,4 @@
-package test
+package simple
 
 import (
 	"os"
@@ -6,8 +6,6 @@ import (
 	"crypto/rand"
 	"os/exec"
 	"testing"
-
-	"github.com/Bl4omArchie/simple"
 )
 
 // Test HashData
@@ -27,7 +25,7 @@ func TestHashData(t *testing.T) {
 	}
 
     for algo, exp := range expected {
-        h, err := simple.HashData(algo, data)
+        h, err := HashData(algo, data)
         if err != nil {
             t.Errorf(algo, "error:", err)
             continue
@@ -51,7 +49,7 @@ func TestCompareFiles(t *testing.T) {
 	}
 	defer os.Remove("test2.txt")
 
-	got, err := simple.CompareFiles("sha256", "test1.txt", "test2.txt")
+	got, err := CompareFiles("sha256", "test1.txt", "test2.txt")
 	if err != nil {
 		t.Errorf("Error while hashing : %v", err)
 	}
@@ -75,7 +73,7 @@ func TestCompareFilesKey(t *testing.T) {
 	}
 	defer os.Remove("test2.txt")
 
-	got, err := simple.CompareFilesKey("blake2b-256", []byte("key1"), "test1.txt", []byte("key1"), "test2.txt")
+	got, err := CompareFilesKey("blake2b-256", []byte("key1"), "test1.txt", []byte("key1"), "test2.txt")
 	if err != nil {
 		t.Errorf("Error while hashing : %v", err)
 	}
@@ -96,10 +94,10 @@ func BenchmarkHashFile(b *testing.B) {
 	}
 	defer os.Remove(file)
 
-	for key := range simple.Registry {
+	for key := range Registry {
 		b.Run(fmt.Sprintf("HashFile_%s", key), func(b *testing.B) {
 			for b.Loop() {
-                if _, err := simple.HashFile(key, file); err != nil {
+                if _, err := HashFile(key, file); err != nil {
                     b.Fatal(err)
                 }
 			}
@@ -111,10 +109,10 @@ func BenchmarkHashFile(b *testing.B) {
     if _, err := rand.Read(hashKey); err != nil {
         b.Fatal(err)
     }
-	for key := range simple.RegistryKey {
+	for key := range RegistryKey {
 		b.Run(fmt.Sprintf("HashFile_%s", key), func(b *testing.B) {
 			for b.Loop() {
-                if _, err := simple.HashFileKey(key, hashKey, file); err != nil {
+                if _, err := HashFileKey(key, hashKey, file); err != nil {
                     b.Fatal(err)
                 }
 			}

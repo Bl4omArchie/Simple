@@ -1,4 +1,4 @@
-package test
+package simple
 
 import (
 	"os"
@@ -6,8 +6,6 @@ import (
 	"testing"
 	"net/http"
 	"net/http/httptest"
-
-	"github.com/Bl4omArchie/simple"
 )
 
 // MOCK	for GetContent
@@ -17,7 +15,7 @@ func TestGetContentMock(t *testing.T) {
 
 	var ctx context.Context = context.Background()
 
-	content, err := simple.GetContent(ctx, ts.URL, simple.HttpClient(), nil)
+	content, err := GetContent(ctx, ts.URL, HttpClient(), nil)
 	if err != nil {
 		t.Fatalf("GetContent failed: %v", err)
 	}
@@ -33,7 +31,7 @@ func TestGetContentCustomReqMock(t *testing.T) {
 
 	var ctx context.Context = context.Background()
 
-	content, err := simple.GetContent(ctx, ts.URL, simple.HttpClient(), func(req *http.Request) error {
+	content, err := GetContent(ctx, ts.URL, HttpClient(), func(req *http.Request) error {
 		req.Header.Set("User-Agent", "Go-http-client/1.1")
 		req.Header.Set("Accept", "*/*")
 		return nil
@@ -54,7 +52,7 @@ func TestDownloadDocumentMock(t *testing.T) {
 	var folder string = "doc/"
 	var path string = "doc/test.pdf"
 
-	err := simple.DownloadDocument(ctx, url, path, simple.HttpClient(), nil)
+	err := DownloadDocument(ctx, url, path, HttpClient(), nil)
 	if err != nil {
 		t.Fatalf("GetContent failed: %v", err)
 	}
