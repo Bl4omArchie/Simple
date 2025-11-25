@@ -8,6 +8,8 @@ import (
 	"gorm.io/driver/mysql"
 	"gorm.io/driver/sqlite"
 	"gorm.io/driver/postgres"
+	"github.com/joho/godotenv"
+	"github.com/caarlos0/env/v11"
 )
 
 type FactoryDB func(dsn string) gorm.Dialector
@@ -61,7 +63,7 @@ func GetRowsBy[T any](ctx context.Context, db *gorm.DB, key string, value any) (
 	}
 	return model, nil
 }
-
+	
 // GetTable return every rows of the given table `T`
 // Set the limit of rows with `limit`. Use -1 to get every rows
 func GetTable[T any](ctx context.Context, db *gorm.DB, limit int) ([]T, error) {
@@ -121,6 +123,20 @@ func CountRows[T any](ctx context.Context, db *gorm.DB) (int64, error) {
     return count, nil
 }
 
+// GetEnv retrieve the env var in your .env file
+// First give a struct with the following tag : `env:"VARIABLE_NAME"` beside each fields.
+func GetEnv[T any](filename string) (*T, error) {
+	if err := godotenv.Load(filename); err != nil {
+		return nil, err
+	}
+
+	var config T
+	if err := env.Parse(&config); err != nil {
+		return nil, err
+	}
+
+	return &config, nil
+}
 
 func GetMysql(user string, password string, host string, port string, dbName string) (string, string) {
 	return "mysql", fmt.Sprintf("%s:%s@tcp(%s:%s)/%s?charset=utf8mb4&parseTime=True&loc=Local", user, password, host, port, dbName)

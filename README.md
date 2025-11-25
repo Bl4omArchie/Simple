@@ -9,6 +9,7 @@ Each file represent a feature
 ## ORM for database management
 
 - Choose your preferred driver: MySQL, PostgreSQL, or SQLite
+- Or use GetEnv() to connect directly to your database witth a .env file
 - Simple methods: Migrate(), GetRowBy(), GetRows(), UpdateRowBy(), DeleteRowBy() and CountRows()
 
 Example :
